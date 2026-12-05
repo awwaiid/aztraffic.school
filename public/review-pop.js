@@ -3,6 +3,25 @@
 // Appears once the visitor has scrolled past the top of the page (so it never covers the hero's call
 // buttons), hides while the full reviews section is on screen, changes every 8 seconds, pauses on hover,
 // and stays closed for the rest of the visit once the X is clicked. Pages without #reviews get no card.
+// Shuffle, then take reviews from each instructor in turn (Tammy, April, Duane, others) so the same
+// instructor doesn't come up twice in a row while others still have reviews left. Also used by the reviews grid on the page.
+function mixInstructors(items, textOf) {
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var names = ['Tammy', 'April', 'Duane'], groups = {};
+  shuffle(items.slice()).forEach(function (it) {
+    var t = textOf(it), k = 'other';
+    for (var i = 0; i < names.length; i++) if (t.indexOf(names[i]) >= 0) { k = names[i]; break; }
+    (groups[k] = groups[k] || []).push(it);
+  });
+  var keys = Object.keys(groups), out = [];
+  while (out.length < items.length) {  // one round = one review from each instructor, in a fresh random order
+    var round = shuffle(keys.filter(function (k) { return groups[k].length; }));
+    if (out.length && round.length > 1 && round[0] === out[out.length - 1]._g) round.push(round.shift());
+    round.forEach(function (k) { var it = groups[k].shift(); it._g = k; out.push(it); });
+  }
+  return out;
+}
+
 (function () {
   var DELAY = 4000, EVERY = 8000, KEY = 'revpop-closed';
   try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
@@ -13,7 +32,7 @@
     return p && b ? { text: p.textContent.trim(), who: b.textContent.trim() } : null;
   }).filter(Boolean);
   if (!revs.length) return;
-  for (var i = revs.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = revs[i]; revs[i] = revs[j]; revs[j] = t; }
+  revs = mixInstructors(revs, function (r) { return r.text; });
 
   var css = document.createElement('style');
   css.textContent =

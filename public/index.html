@@ -499,15 +499,13 @@
         <div class="who"><span class="av">M</span><span><b>Marc C.</b><span>Google review</span></span></div>
       </div>
     </div>
+    <script src="/review-pop.js"></script>
     <script>
-      // Show 6 reviews picked at random on each visit (all show if JS is off).
+      // Show 6 reviews picked at random on each visit, mixing instructors (all show if JS is off).
       (function () {
         var grid = document.querySelector('#reviews .rev-grid');
         if (!grid) return;
-        var revs = Array.prototype.slice.call(grid.children);
-        for (var i = revs.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1)), t = revs[i]; revs[i] = revs[j]; revs[j] = t;
-        }
+        var revs = mixInstructors(Array.prototype.slice.call(grid.children), function (el) { return el.textContent; });
         revs.forEach(function (el, i) { grid.appendChild(el); el.style.display = i >= 6 ? 'none' : ''; });
       })();
     </script>
@@ -594,7 +592,6 @@
 <a class="btn btn-call float-call" href="tel:6239999911" aria-label="Call to register">📞 Call now</a>
 
 <script src="/call.js"></script>
-<script src="/review-pop.js" defer></script>
 <script src="/locations.js"></script>
 <script>
   initSite({
