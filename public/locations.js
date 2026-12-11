@@ -26,7 +26,6 @@ var LOCATIONS = [
 // past dates drop off the page on their own, and the day of the week is
 // calculated automatically so it can never be wrong.
 var VIRTUAL_CLASS_DATES = [
-  "2026-12-11",
   "2026-12-12",
   "2026-12-16",
   "2026-12-18",
