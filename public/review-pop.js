@@ -55,10 +55,10 @@ function mixInstructors(items, textOf) {
 
   var box = document.createElement('aside');
   box.className = 'revpop';
-  box.setAttribute('aria-label', 'Student reviews');
+  box.setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Reseñas de estudiantes' : 'Student reviews');
   box.innerHTML = '<button class="rp-x" type="button" aria-label="Close reviews">×</button>' +
     '<a href="#reviews" class="rp-body"><div class="rp-stars">★★★★★</div><p class="rp-text"></p>' +
-    '<div class="rp-who"><b></b> · Google review</div></a>';
+    '<div class="rp-who"><b></b> · ' + (document.documentElement.lang === 'es' ? 'Reseña de Google' : 'Google review') + '</div></a>';
   document.body.appendChild(box);
   var body = box.querySelector('.rp-body'), text = box.querySelector('.rp-text'), who = box.querySelector('.rp-who b');
 

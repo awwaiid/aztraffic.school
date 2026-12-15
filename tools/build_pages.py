@@ -246,9 +246,12 @@ def main():
     written.append('online-traffic-survival-school.html')
     links = '<p class="city-links"><a href="/online-traffic-survival-school"><b>Online (Zoom) class</b></a> · In person: ' + ' · '.join(
         f'<a href="/{slug(t)}">{html.escape(t)}</a>' for t in towns) + '</p>'
-    idx = os.path.join(PUB, 'index.html'); s = open(idx).read()
-    s = re.sub(r'(<!-- city-links -->).*?(<!-- /city-links -->)', lambda m: m.group(1) + links + m.group(2), s, flags=re.S)
-    open(idx, 'w').write(s)
+    links_es = '<p class="city-links"><a href="/online-traffic-survival-school"><b>Clase en línea (Zoom)</b></a> · En persona: ' + ' · '.join(
+        f'<a href="/{slug(t)}">{html.escape(t)}</a>' for t in towns) + ' <small>(páginas en inglés)</small></p>'
+    for name, lk in (('index.html', links), ('index.es.html', links_es)):
+        idx = os.path.join(PUB, name); s = open(idx).read()
+        s = re.sub(r'(<!-- city-links -->).*?(<!-- /city-links -->)', lambda m: m.group(1) + lk + m.group(2), s, flags=re.S)
+        open(idx, 'w').write(s)
     urls = [''] + ['online-traffic-survival-school'] + [slug(t) for t in towns] + ['index.es']
     open(os.path.join(PUB, 'sitemap.xml'), 'w').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
