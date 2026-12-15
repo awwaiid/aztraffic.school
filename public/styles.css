@@ -81,6 +81,8 @@ nav.menu a:hover{color:var(--clay)}
 .hero h1 .em{color:var(--clay); font-style:italic}
 .hero p.lead{font-size:1.18rem; color:#43352a; margin:0 0 26px; max-width:34ch}
 .hero .actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+.hero .allin{display:inline-block; margin:-4px 0 18px; padding:8px 14px; border-radius:10px; background:var(--white); border:1.5px solid var(--gold); color:var(--ink); font-size:1.02rem; box-shadow:var(--shadow)}
+.hero .allin b{color:var(--clay-dk)}
 .hero .reassure{margin-top:22px; font-size:.92rem; color:var(--muted); display:flex; gap:8px; align-items:flex-start}
 .price-card{position:relative; background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:30px; box-shadow:var(--shadow)}
 .price-card .tag{position:absolute; top:-14px; left:28px; background:var(--sage); color:#fff; font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:6px 14px; border-radius:999px}
