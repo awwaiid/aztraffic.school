@@ -7,7 +7,7 @@
 // instructor doesn't come up twice in a row while others still have reviews left. Also used by the reviews grid on the page.
 function mixInstructors(items, textOf) {
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  var names = ['Tammy', 'April', 'Duane'], groups = {};
+  var names = ['Tammy', 'April', 'Duane', 'Amanda', 'Rosey', 'Tamanique', 'Joseph'], groups = {};
   shuffle(items.slice()).forEach(function (it) {
     var t = textOf(it), k = 'other';
     for (var i = 0; i < names.length; i++) if (t.indexOf(names[i]) >= 0) { k = names[i]; break; }
