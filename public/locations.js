@@ -26,14 +26,24 @@ var LOCATIONS = [
 // past dates drop off the page on their own, and the day of the week is
 // calculated automatically so it can never be wrong.
 var VIRTUAL_CLASS_DATES = [
-  "2026-12-12",
-  "2026-12-16",
-  "2026-12-18",
-  "2026-12-19",
-  "2026-12-20",
   "2026-12-23",
   "2026-12-26",
-  "2026-12-30"
+  "2026-12-30",
+  "2027-01-02",
+  "2027-01-03",
+  "2027-01-05",
+  "2027-01-08",
+  "2027-01-09",
+  "2027-01-13",
+  "2027-01-15",
+  "2027-01-16",
+  "2027-01-18",
+  "2027-01-22",
+  "2027-01-23",
+  "2027-01-24",
+  "2027-01-27",
+  "2027-01-29",
+  "2027-01-30"
 ];
 
 // Renders the upcoming virtual class schedule, grouped by month, soonest first.
