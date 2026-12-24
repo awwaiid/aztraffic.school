@@ -228,7 +228,7 @@ def online_page(towns):
 <script>renderSchedule({SCHEDULE_LABELS});</script>"""
     return page('Online Traffic Survival School Arizona — Live on Zoom, $139 | $139 AZ Discount TSS',
                 'Take Arizona Traffic Survival School online, live on Zoom with a real instructor. MVD-licensed, $139 '
-                '(+$12 if we ship the workbook). Upcoming online dates and waiver help. Call (623) 999-9911.',
+                '(+$15 if we ship the workbook). Upcoming online dates and waiver help. Call (623) 999-9911.',
                 'online-traffic-survival-school', body, scripts)
 
 
