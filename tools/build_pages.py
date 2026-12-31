@@ -99,7 +99,8 @@ def reviews(n, seed):
 
 
 def city_page(town, venues, others):
-    names = ' and '.join(v['venue'] for v in venues)
+    vn = [v['venue'] for v in venues]
+    names = vn[0] if len(vn) == 1 else ', '.join(vn[:-1]) + ' and ' + vn[-1]
     cards = ''.join(f"""
       <div class="loc">
         <span class="city">{html.escape(v['city'])}</span>
