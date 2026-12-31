@@ -9,7 +9,6 @@ var LOCATIONS = [
   {city:"Glendale", venue:"Everhome Suites Glendale", addr:"9775 W Northern Ave, Glendale, AZ 85305", url:"https://www.google.com/maps/search/?api=1&query=9775%20W.%20Northern%20Ave%2C%20Glendale%2C%20AZ%2085305"},
   {city:"Goodyear", venue:"SpringHill Suites Goodyear", addr:"1370 N Bullard Ave, Goodyear, AZ 85338", url:"https://www.google.com/maps/search/?api=1&query=1370%20N%20Bullard%20Ave%2C%20Goodyear%2C%20AZ%2085338"},
   {city:"Happy Valley", venue:"Best Western Plus Executive Residency", addr:"2108 W Whispering Wind Dr, Phoenix, AZ 85085", url:"https://www.google.com/maps/search/?api=1&query=2108%20W%20Whispering%20Wind%20Dr%2C%20Phoenix%2C%20AZ%2085085"},
-  {city:"Mesa / Chandler", venue:"Holiday Inn Mesa", until:"2026-12-31", addr:"1600 S Country Club Dr, Mesa, AZ 85210", url:"https://www.google.com/maps/search/?api=1&query=1600%20S%20Country%20Club%20Dr%2C%20Mesa%2C%20AZ%2085210"},
   {city:"Mesa Gateway", venue:"Holiday Inn Express & Suites Gilbert-Mesa Gateway", addr:"5530 S Power Rd, Gilbert, AZ 85295", url:"https://www.google.com/maps/search/?api=1&query=5530%20S%20Power%20Rd%2C%20Gilbert%2C%20AZ%2085295"},
   {city:"Peoria", venue:"Comfort Suites Peoria", addr:"8473 W Paradise Lane, Peoria, AZ 85382", url:"https://www.google.com/maps/search/?api=1&query=8473%20W%20Paradise%20Lane%2C%20Peoria%2C%20AZ%2085382"},
   {city:"Phoenix", venue:"MetroCenter Business Park", addr:"10000 31st Ave, Phoenix, AZ 85051", url:"https://www.google.com/maps/search/?api=1&query=10000%2031st%20Ave%2C%20Phoenix%2C%20AZ%2085051"},
